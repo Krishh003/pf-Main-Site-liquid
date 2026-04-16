@@ -1,0 +1,46 @@
+{% style %}
+.custom-logo-img img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+@media screen and (max-width: 750px) {
+.custom-logo-img img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+}
+}
+{% endstyle %}
+{% assign images= product.metafields.custom.product_logo.value %}
+<div class="custom-logo">
+  <div class="container"> 
+  <div class="cst-logo-slider cst-logo-slider">   
+   {% for media in images %}
+     <div class="custom-logo-img"><img src="{{ media | img_url:'master' }}"></div>
+   {% endfor %}
+  </div>
+  </div> 
+</div>
+<script>
+  $(document).ready(function(){
+    $('.cst-logo-slider').slick({
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      dots: false,
+      arrows: false,
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: { slidesToShow: 4 }
+        },
+        {
+          breakpoint: 480,
+          settings: { slidesToShow: 4 }
+        }
+      ]
+    });
+  });
+</script>

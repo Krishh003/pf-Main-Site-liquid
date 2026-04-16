@@ -1,0 +1,122 @@
+<section class="brand-pillars-section">
+  <div class="page-width">
+    {%- unless section.settings.title == blank -%}
+      <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin multicolumn__title">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.button_label != blank and show_mobile_slider -%}
+          <a href="{{ section.settings.button_link }}" class="link underlined-link large-up-hide">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+    <div class="brand-pillars-grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.link }}" class="pillar-item" {{ block.shopify_attributes }}>
+          <img 
+            src="{{ block.settings.image | image_url: width: 600 }}" 
+            alt="Brand Pillar" 
+            loading="lazy">
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Pillars",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "t:sections.multicolumn.settings.title.default",
+      "label": "t:sections.multicolumn.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Brand Pillar",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Brand Pillars"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.brand-pillars-section {
+  padding: 40px 0;
+}
+.brand-pillars-section .title-wrapper-with-link {
+    align-items: center;
+    justify-content: left;
+}
+.brand-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 75px;
+}
+
+.pillar-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Mobile Responsive */
+@media(max-width: 767px) {
+  .brand-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+  }
+ 
+}
+{% endstylesheet %}

@@ -1,0 +1,208 @@
+{%- unless template.name == 'list-collections' or collection.handle == 'all' or request.path contains '/collections/all' -%}
+<style>
+.custom-video-text .video-text {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 52px 0 0px 0;
+}
+
+.custom-video-text .content-left {
+  flex: 1;
+}
+.content-right video {
+    width: 100%;
+    height: auto;
+}
+.content-right img {
+    width: 100%;
+    height: auto;
+}
+.custom-video-text .content-right {
+    flex: 1;
+    width: 50%;
+}
+.content-left h2 {
+    font-size: 40px;
+    color: #315E56;
+    line-height: 36px;
+    font-family: 'Aboreto';
+    margin-bottom: 10px;
+}
+.content-left h2 h4 {
+    font-size: 40px;
+    color: #315E56;
+    line-height: 36px;
+    font-family: 'Aboreto';
+    margin-bottom: 16px;
+}
+.metafield-rich_text_field h4 {
+    font-size: 40px;
+    color: #315E56;
+    line-height: 36px;
+    font-family: 'Aboreto';
+    margin-bottom: 16px;
+}
+{% comment %} .content-left p {
+    font-size: 24px;
+    color: #828282;
+    line-height: 26px;
+} {% endcomment %}
+.custom-video {
+  width: 100%;
+  height: auto;
+}
+.btn-custom {
+    display: inline-block;
+    padding: 8px 27px;
+    border: 1px solid #315E56;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 18px;
+    margin-top: 20px;
+    background: #315E56;
+    color: #FFFFFF;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+  .custom-video-text .video-text {
+    flex-direction: column;
+  }
+  .custom-video-text .content-right {
+    width: 100%;
+}
+.custom-video-text .video-text {
+    gap: 5px;
+}
+.content-left h2 {
+    font-size: 24px;
+    margin: 0px;
+}
+.content-left h4{
+  margin-top:16px;
+}
+.content-left h2 h4{
+  font-size:24px!important;
+}
+.content-left p {
+    font-size: 16px;
+    line-height: 26px;
+    margin-bottom: 0px;
+
+}
+.custom-video-text .video-text {
+    padding: 28px 0 0px;
+}
+.btn-custom {
+    font-size: 14px;
+}
+.custom-video-text .content-left {
+    text-align:center;
+}
+}
+</style>
+
+
+<section class="custom-video-text">
+  <div class="page-width">  
+    <div class="video-text"> 
+    <div class="content-right">
+    {%- if section.settings.image != blank -%}
+    {{
+        section.settings.image
+        | image_url: width: 1500
+        | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority
+        }}
+        {% else %}
+        {{
+            section.settings.video
+            | video_tag:
+            image_size: '1100x',
+            autoplay: true,
+            loop: section.settings.enable_video_looping,
+            controls: false,
+            muted: true
+        }}
+        {% endif %}
+        </div>
+        <div class="content-left">
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.subtext }}</p>   
+
+        {% if section.settings.button_label != blank %}
+            <a href="{{ section.settings.button_link }}" class="btn-custom">
+            {{ section.settings.button_label }}
+            </a>
+        {% endif %}
+    </div>
+</div> 
+  </div>
+</section>
+{%- endunless -%}
+{% schema %}
+{
+  "name": "Video With Text",
+  "settings": [
+      {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.image-with-text.settings.image.label"
+    },
+     {
+        "type": "select",
+        "id": "layout",
+        "options": [
+            {
+            "value": "image_first",
+            "label": "t:sections.image-with-text.settings.layout.options__1.label"
+            },
+            {
+            "value": "text_first",
+            "label": "t:sections.image-with-text.settings.layout.options__2.label"
+            }
+        ],
+        "default": "image_first",
+        "label": "t:sections.image-with-text.settings.layout.label"
+        },
+    {
+      "type": "richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "subtext",
+      "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Text",
+      "default": "Customise Now"
+    },
+     {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "MP4 Video URL",
+      "info": "Upload your MP4 in Files and paste the link here."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video With Text Section"
+    }
+  ]
+}
+{% endschema %}

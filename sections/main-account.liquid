@@ -1,0 +1,321 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="pf-account-page section-{{ section.id }}-padding">
+  <div class="pf-account-layout">
+
+    {%- comment -%} Sidebar {%- endcomment -%}
+    {%- render 'account-sidebar', active_nav: 'overview' -%}
+
+    {%- comment -%} Main content {%- endcomment -%}
+    <main class="pf-account-main" id="main-content">
+
+      {%- comment -%} ── Promotional Banner ─────────────────────────────── {%- endcomment -%}
+      {%- if section.settings.banner_heading != blank -%}
+        <div class="pf-promo-banner">
+          <div class="pf-promo-banner__content">
+            <h2 class="pf-promo-banner__heading">{{ section.settings.banner_heading }}</h2>
+            {%- if section.settings.banner_text != blank -%}
+              <p class="pf-promo-banner__text">{{ section.settings.banner_text }}</p>
+            {%- endif -%}
+            {%- if section.settings.banner_cta_label != blank -%}
+              <a
+                href="{{ section.settings.banner_cta_url | default: '#' }}"
+                class="pf-btn pf-btn--white"
+              >
+                {{- section.settings.banner_cta_label -}}
+              </a>
+            {%- endif -%}
+          </div>
+          {%- if section.settings.banner_image != blank -%}
+            {{
+              section.settings.banner_image
+              | image_url: width: 280
+              | image_tag:
+                class: 'pf-promo-banner__image',
+                alt: section.settings.banner_heading,
+                loading: 'lazy',
+                widths: '140, 200, 280'
+            }}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} ── Orders Section ─────────────────────────────────── {%- endcomment -%}
+      {%- paginate customer.orders by 20 -%}
+
+        <section class="pf-orders-section" aria-labelledby="orders-heading">
+          <div class="pf-orders-header">
+            <h2 class="pf-orders-title" id="orders-heading">
+              {{- 'customer.orders.title' | t -}}
+            </h2>
+            {%- if customer.orders.size > 0 -%}
+              <span class="pf-orders-meta">{{ customer.orders.size }} {{ customer.orders.size | pluralize: 'order', 'orders' }}</span>
+            {%- endif -%}
+          </div>
+
+          {%- if customer.orders.size > 0 -%}
+
+            {%- for order in customer.orders -%}
+
+              {%- comment -%} Determine badge class from fulfillment status {%- endcomment -%}
+              {%- liquid
+                assign badge_class = 'pf-badge--neutral'
+                assign badge_label = order.fulfillment_status_label
+
+                if order.cancelled_at
+                  assign badge_class = 'pf-badge--cancelled'
+                  assign badge_label = 'Cancelled'
+                elsif order.fulfillment_status == 'fulfilled'
+                  assign badge_class = 'pf-badge--shipped'
+                  assign badge_label = 'Shipped'
+                elsif order.fulfillment_status == 'partial'
+                  assign badge_class = 'pf-badge--partial'
+                  assign badge_label = 'Partially Shipped'
+                elsif order.financial_status == 'pending'
+                  assign badge_class = 'pf-badge--pending'
+                  assign badge_label = 'Pending COD'
+                endif
+              -%}
+
+              <article class="pf-order-card" aria-label="Order {{ order.name }}">
+                <div class="pf-order-card__body">
+
+                  {%- comment -%} Product thumbnail — use first line item image {%- endcomment -%}
+                  {%- assign first_item = order.line_items | first -%}
+                  {%- if first_item.image -%}
+                    {{
+                      first_item.image
+                      | image_url: width: 120
+                      | image_tag:
+                        class: 'pf-order-card__thumb',
+                        alt: first_item.title,
+                        loading: 'lazy',
+                        widths: '60, 120'
+                    }}
+                  {%- else -%}
+                    <div class="pf-order-card__thumb-placeholder" aria-hidden="true"></div>
+                  {%- endif -%}
+
+                  {%- comment -%} Order info {%- endcomment -%}
+                  <div class="pf-order-card__info">
+                    <p class="pf-order-card__number">ORDER {{ order.name }}</p>
+                    <p class="pf-order-card__name">
+                      {%- if first_item.title -%}
+                        {{- first_item.title | escape -}}
+                        {%- if order.line_items.size > 1 -%}
+                          &nbsp;<span style="font-size:1.2rem;color:var(--pf-muted);">+{{ order.line_items.size | minus: 1 }} more</span>
+                        {%- endif -%}
+                      {%- else -%}
+                        {{ order.name }}
+                      {%- endif -%}
+                    </p>
+                    <p style="font-size:1.2rem;color:var(--pf-muted);margin:0;">{{ order.created_at | time_tag: format: 'date' }}</p>
+                  </div>
+
+                  {%- comment -%} Price + status {%- endcomment -%}
+                  <div class="pf-order-card__meta">
+                    <p class="pf-order-card__price">{{ order.total_net_amount | money_with_currency }}</p>
+                    <span class="pf-badge {{ badge_class }}">{{ badge_label }}</span>
+                  </div>
+
+                </div>
+
+                {%- comment -%} Action buttons {%- endcomment -%}
+                <div class="pf-order-card__actions">
+                  {%- if first_item.fulfillment.tracking_url -%}
+                    <a href="{{ first_item.fulfillment.tracking_url }}" class="pf-btn pf-btn--outline pf-btn--sm" target="_blank" rel="noopener">
+                      Track Shipment
+                    </a>
+                  {%- else -%}
+                    <span class="pf-btn pf-btn--outline pf-btn--sm" style="opacity:0.4;cursor:default;">Track Shipment</span>
+                  {%- endif -%}
+                  <a
+                    href="{{ order.customer_url }}"
+                    class="pf-btn pf-btn--outline pf-btn--sm"
+                    aria-label="{{ 'customer.orders.order_number_link' | t: number: order.name }}"
+                  >
+                    View Details
+                  </a>
+                </div>
+              </article>
+
+            {%- endfor -%}
+
+            {%- comment -%} Pagination {%- endcomment -%}
+            {%- if paginate.pages > 1 and paginate.parts.size > 0 -%}
+              <nav class="pf-pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">
+                    <span class="visually-hidden">{{ 'general.pagination.previous' | t }}</span>&#8592;
+                  </a>
+                {%- endif -%}
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <a href="{{ part.url }}" aria-label="{{ 'general.pagination.page' | t: number: part.title }}">{{- part.title -}}</a>
+                  {%- else -%}
+                    {%- if part.title == paginate.current_page -%}
+                      <span aria-current="page">{{- part.title -}}</span>
+                    {%- else -%}
+                      <span>{{ part.title }}</span>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">
+                    <span class="visually-hidden">{{ 'general.pagination.next' | t }}</span>&#8594;
+                  </a>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+
+          {%- else -%}
+            <p class="pf-orders-empty">{{ 'customer.orders.none' | t }}</p>
+          {%- endif -%}
+        </section>
+
+      {%- endpaginate -%}
+
+      {%- comment -%} ── Stats Row ───────────────────────────────────────── {%- endcomment -%}
+      {%- liquid
+        assign wallet_balance = customer.metafields.pristine.wallet_balance
+        assign loyalty_points = customer.metafields.pristine.loyalty_points
+        assign invite_count = customer.metafields.pristine.invite_count
+        assign invite_tags = customer.metafields.pristine.invite_tags
+        assign has_stats = false
+        if wallet_balance or loyalty_points or invite_count
+          assign has_stats = true
+        endif
+      -%}
+
+      {%- if has_stats -%}
+        <div class="pf-stats-row">
+
+          {%- if wallet_balance -%}
+            <div class="pf-stat-card">
+              <svg class="pf-stat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 14a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor" stroke="none"/>
+                <path d="M22 11V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v4"/>
+              </svg>
+              <p class="pf-stat-card__label">Wallet Balance</p>
+              <p class="pf-stat-card__value">{{ wallet_balance }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- if loyalty_points -%}
+            <div class="pf-stat-card">
+              <svg class="pf-stat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 18l-6.2 3 1.2-6.9L2 9.2l7.1-1z"/>
+              </svg>
+              <p class="pf-stat-card__label">Loyalty Points</p>
+              <p class="pf-stat-card__value">{{ loyalty_points }}</p>
+            </div>
+          {%- endif -%}
+
+          {%- if invite_count -%}
+            <div class="pf-stat-card pf-stat-card--invites">
+              <svg class="pf-stat-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M2 9l10-7 10 7v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
+                <polyline points="9,22 9,12 15,12 15,22"/>
+              </svg>
+              <p class="pf-stat-card__label">Active Rituals</p>
+              <p class="pf-stat-card__title">{{ invite_count }} Exclusive Invites</p>
+              {%- if invite_tags != blank -%}
+                <div class="pf-stat-card__tags">
+                  {%- for tag in invite_tags.value -%}
+                    <span class="pf-stat-card__tag">{{ tag }}</span>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+              <div class="pf-stat-card__actions">
+                <a href="/pages/membership" class="pf-btn pf-btn--outline pf-btn--sm">Register</a>
+                <a href="/pages/membership#opt-in" class="pf-btn pf-btn--outline pf-btn--sm">Opt In</a>
+              </div>
+            </div>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
+    </main>
+
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-account.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Promotional Banner"
+    },
+    {
+      "type": "text",
+      "id": "banner_heading",
+      "label": "Heading",
+      "default": "Elevate your experience"
+    },
+    {
+      "type": "textarea",
+      "id": "banner_text",
+      "label": "Body text",
+      "default": "Convert your pending Cash on Delivery orders to prepaid for seamless delivery and receive an exclusive Midnight Jasmine travel mist."
+    },
+    {
+      "type": "text",
+      "id": "banner_cta_label",
+      "label": "Button label",
+      "default": "CONVERT NOW"
+    },
+    {
+      "type": "url",
+      "id": "banner_cta_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "banner_image",
+      "label": "Product image"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

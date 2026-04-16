@@ -1,0 +1,1132 @@
+/* =============================================================
+   Pristine Forests — Customer Account Design System
+   ============================================================= */
+
+/* ---- Design Tokens ---- */
+:root {
+  --pf-green: #1d3d2c;
+  --pf-green-light: #2a5240;
+  --pf-cream: #f5f1e8;
+  --pf-card-bg: #ffffff;
+  --pf-text: #1a1a1a;
+  --pf-muted: #7a7a6e;
+  --pf-border: #e0d9cc;
+  --pf-status-shipped: #2d7a5e;
+  --pf-status-cancelled: #c0392b;
+  --pf-status-pending: #8b7355;
+  --pf-status-partial: #5a6e8c;
+  --pf-sidebar-width: 220px;
+  --pf-radius: 12px;
+  --pf-radius-sm: 4px;
+}
+
+/* ---- Page background ---- */
+.pf-account-page {
+  background-color: var(--pf-cream);
+  min-height: 60vh;
+}
+
+/* ================================================================
+   LAYOUT — Two-column: sidebar + main
+   ================================================================ */
+
+.pf-account-layout {
+  display: grid;
+  grid-template-columns: var(--pf-sidebar-width) 1fr;
+  gap: 48px;
+  max-width: var(--page-width, 1200px);
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+  align-items: start;
+}
+
+@media screen and (max-width: 989px) {
+  .pf-account-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 16px 60px;
+  }
+}
+
+/* ================================================================
+   SIDEBAR
+   ================================================================ */
+
+.pf-sidebar {
+  position: sticky;
+  top: 24px;
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+@media screen and (max-width: 989px) {
+  .pf-sidebar {
+    position: static;
+  }
+}
+
+/* ---- Avatar ---- */
+.pf-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--pf-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  overflow: hidden;
+  margin: 0 auto 12px;
+}
+
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ---- Customer name + email pill ---- */
+.pf-sidebar-identity {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.pf-sidebar-name {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-style: italic;
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--pf-text);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.pf-sidebar-email {
+  display: inline-block;
+  font-size: 1.1rem;
+  color: var(--pf-muted);
+  background: var(--pf-cream);
+  border: 1px solid var(--pf-border);
+  border-radius: 20px;
+  padding: 3px 10px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---- Navigation ---- */
+.pf-sidebar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--pf-border);
+  padding-top: 16px;
+}
+
+.pf-sidebar-nav li {
+  margin: 0;
+  padding: 0;
+}
+
+.pf-sidebar-nav li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 1.35rem;
+  color: var(--pf-muted);
+  text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+  position: relative;
+}
+
+.pf-sidebar-nav li a:hover {
+  color: var(--pf-green);
+  background: var(--pf-cream);
+}
+
+.pf-sidebar-nav li a.is-active {
+  color: var(--pf-green);
+  font-weight: 500;
+  background: rgba(29, 61, 44, 0.06);
+}
+
+.pf-sidebar-nav li a.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--pf-green);
+  border-radius: 2px;
+}
+
+.pf-sidebar-nav li a.pf-nav-logout {
+  color: var(--pf-status-cancelled);
+  margin-top: 4px;
+}
+
+.pf-sidebar-nav li a.pf-nav-logout:hover {
+  background: rgba(192, 57, 43, 0.06);
+}
+
+.pf-sidebar-nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.pf-sidebar-nav li a.is-active .pf-sidebar-nav-icon,
+.pf-sidebar-nav li a:hover .pf-sidebar-nav-icon {
+  opacity: 1;
+}
+
+/* ---- Sidebar quote ---- */
+.pf-sidebar-quote {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pf-border);
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--pf-muted);
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* ================================================================
+   PROMO BANNER
+   ================================================================ */
+
+.pf-promo-banner {
+  background-color: var(--pf-green);
+  border-radius: var(--pf-radius);
+  padding: 28px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+  overflow: hidden;
+  position: relative;
+}
+
+.pf-promo-banner__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-promo-banner__heading {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: #fff;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.pf-promo-banner__text {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.55;
+  margin: 0 0 18px;
+}
+
+.pf-promo-banner__text strong {
+  color: #fff;
+  font-weight: 500;
+}
+
+.pf-promo-banner__image {
+  width: 140px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+@media screen and (max-width: 749px) {
+  .pf-promo-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .pf-promo-banner__image {
+    align-self: flex-end;
+    width: 100px;
+    height: 80px;
+  }
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+
+.pf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid currentColor;
+  border-radius: var(--pf-radius-sm);
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s, color 0.15s;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pf-btn--white {
+  background: #fff;
+  color: var(--pf-text);
+  border-color: #fff;
+}
+
+.pf-btn--white:hover {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.pf-btn--outline {
+  background: transparent;
+  color: var(--pf-text);
+  border-color: var(--pf-border);
+}
+
+.pf-btn--outline:hover {
+  border-color: var(--pf-text);
+}
+
+.pf-btn--sm {
+  padding: 6px 12px;
+  font-size: 1.05rem;
+}
+
+/* ================================================================
+   STATUS BADGES
+   ================================================================ */
+
+.pf-badge {
+  display: inline-block;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid currentColor;
+  line-height: 1;
+}
+
+.pf-badge--shipped {
+  color: var(--pf-status-shipped);
+  border-color: var(--pf-status-shipped);
+}
+
+.pf-badge--cancelled {
+  color: var(--pf-status-cancelled);
+  border-color: var(--pf-status-cancelled);
+}
+
+.pf-badge--pending {
+  color: var(--pf-status-pending);
+  border-color: var(--pf-status-pending);
+}
+
+.pf-badge--partial {
+  color: var(--pf-status-partial);
+  border-color: var(--pf-status-partial);
+}
+
+.pf-badge--neutral {
+  color: var(--pf-muted);
+  border-color: var(--pf-border);
+}
+
+/* ================================================================
+   ORDER CARDS
+   ================================================================ */
+
+.pf-orders-section {
+  margin-bottom: 32px;
+}
+
+.pf-orders-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pf-orders-title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--pf-text);
+  margin: 0;
+}
+
+.pf-orders-meta {
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+}
+
+.pf-orders-empty {
+  font-size: 1.4rem;
+  color: var(--pf-muted);
+  padding: 24px 0;
+}
+
+.pf-order-card {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pf-order-card__body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pf-order-card__thumb {
+  width: 60px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--pf-cream);
+  flex-shrink: 0;
+}
+
+.pf-order-card__thumb-placeholder {
+  width: 60px;
+  height: 70px;
+  border-radius: 8px;
+  background: var(--pf-cream);
+  border: 1px solid var(--pf-border);
+  flex-shrink: 0;
+}
+
+.pf-order-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pf-order-card__number {
+  font-size: 1.1rem;
+  color: var(--pf-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+
+.pf-order-card__name {
+  font-size: 1.55rem;
+  color: var(--pf-text);
+  font-weight: 500;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-order-card__meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.pf-order-card__price {
+  font-size: 1.5rem;
+  color: var(--pf-text);
+  font-weight: 500;
+  margin-bottom: 6px;
+  white-space: nowrap;
+}
+
+.pf-order-card__actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--pf-border);
+}
+
+@media screen and (max-width: 749px) {
+  .pf-order-card__body {
+    flex-wrap: wrap;
+  }
+
+  .pf-order-card__meta {
+    text-align: left;
+    width: 100%;
+  }
+
+  .pf-order-card__actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* ================================================================
+   STATS ROW (Wallet / Loyalty / Invites)
+   ================================================================ */
+
+.pf-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+
+@media screen and (max-width: 749px) {
+  .pf-stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-stat-card {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pf-stat-card--invites {
+  border-style: dashed;
+}
+
+.pf-stat-card__label {
+  font-size: 1.1rem;
+  color: var(--pf-muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.pf-stat-card__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--pf-muted);
+}
+
+.pf-stat-card__value {
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: var(--pf-text);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.pf-stat-card__title {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--pf-text);
+  margin: 0;
+}
+
+.pf-stat-card__desc {
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.pf-stat-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.pf-stat-card__tag {
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--pf-cream);
+  border: 1px solid var(--pf-border);
+  border-radius: 3px;
+  padding: 2px 7px;
+  color: var(--pf-muted);
+}
+
+.pf-stat-card__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ================================================================
+   ORDER DETAIL PAGE (main-order)
+   ================================================================ */
+
+.pf-order-detail__heading {
+  font-size: 2rem;
+  font-weight: 500;
+  margin: 0 0 4px;
+  color: var(--pf-text);
+}
+
+.pf-order-detail__meta {
+  font-size: 1.3rem;
+  color: var(--pf-muted);
+  margin: 0 0 20px;
+}
+
+.pf-order-detail__cancelled {
+  background: rgba(192, 57, 43, 0.07);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+  border-radius: var(--pf-radius-sm);
+  padding: 10px 14px;
+  font-size: 1.3rem;
+  color: var(--pf-status-cancelled);
+  margin-bottom: 16px;
+}
+
+/* Order detail table */
+.pf-order-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.4rem;
+  margin-bottom: 0;
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  overflow: hidden;
+}
+
+.pf-order-table thead th {
+  background: var(--pf-cream);
+  font-size: 1.1rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  font-weight: 500;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--pf-border);
+}
+
+.pf-order-table thead th:last-child {
+  text-align: right;
+}
+
+.pf-order-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--pf-border);
+  vertical-align: top;
+  color: var(--pf-text);
+}
+
+.pf-order-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.pf-order-table tbody td:last-child {
+  text-align: right;
+}
+
+.pf-order-table tfoot td {
+  padding: 10px 16px;
+  font-size: 1.35rem;
+  color: var(--pf-muted);
+  border-top: 1px solid var(--pf-border);
+}
+
+.pf-order-table tfoot td:last-child {
+  text-align: right;
+  color: var(--pf-text);
+}
+
+.pf-order-table tfoot tr:last-child td {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--pf-text);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* item-level details inside table cells */
+.pf-order-item-props {
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+  margin-top: 4px;
+}
+
+.pf-order-item-props span {
+  display: block;
+  line-height: 1.4;
+}
+
+.pf-fulfillment-info {
+  margin-top: 8px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  padding: 8px 12px;
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+}
+
+.pf-fulfillment-info a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--pf-green);
+  text-decoration: none;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Address cards row on order page */
+.pf-order-addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media screen and (max-width: 749px) {
+  .pf-order-addresses {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pf-address-card {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 20px;
+}
+
+.pf-address-card__label {
+  font-size: 1.1rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--pf-muted);
+  margin: 0 0 10px;
+}
+
+.pf-address-card__status {
+  margin-bottom: 10px;
+}
+
+.pf-address-card p {
+  font-size: 1.4rem;
+  color: var(--pf-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Mobile responsive table for order detail */
+@media screen and (max-width: 749px) {
+  .pf-order-table thead {
+    display: none;
+  }
+
+  .pf-order-table tbody tr {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--pf-border);
+  }
+
+  .pf-order-table tbody td {
+    padding: 4px 16px;
+    border-bottom: none;
+    text-align: left;
+  }
+
+  .pf-order-table tbody td:last-child {
+    text-align: left;
+  }
+
+  .pf-order-table tbody td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 1.05rem;
+    color: var(--pf-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+}
+
+/* ================================================================
+   ADDRESSES PAGE
+   ================================================================ */
+
+.pf-addresses-section__heading {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--pf-text);
+  margin: 0 0 20px;
+}
+
+.pf-address-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pf-address-list-item {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.pf-address-list-item__default-badge {
+  display: inline-block;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pf-green);
+  border: 1px solid var(--pf-green);
+  border-radius: 3px;
+  padding: 2px 8px;
+  margin-bottom: 10px;
+}
+
+.pf-address-list-item p {
+  font-size: 1.4rem;
+  color: var(--pf-text);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.pf-address-list-item__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Add/edit address form */
+.pf-address-form-toggle {
+  margin-bottom: 24px;
+}
+
+.pf-address-form-panel {
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 24px;
+  margin-top: 12px;
+}
+
+.pf-address-form-panel h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin: 0 0 20px;
+  color: var(--pf-text);
+}
+
+.pf-address-form {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 0 16px;
+}
+
+.pf-address-form > .field,
+.pf-address-form > div {
+  width: 100%;
+  margin-top: 14px;
+  text-align: left;
+}
+
+@media screen and (min-width: 750px) {
+  .pf-address-form > .field.half,
+  .pf-address-form > div.half {
+    flex-basis: calc(50% - 8px);
+    width: auto;
+  }
+}
+
+/* ================================================================
+   PAGINATION (shared)
+   ================================================================ */
+
+.pf-pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+}
+
+.pf-pagination a,
+.pf-pagination span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  font-size: 1.3rem;
+  color: var(--pf-text);
+  text-decoration: none;
+  background: var(--pf-card-bg);
+}
+
+.pf-pagination [aria-current] {
+  background: var(--pf-green);
+  color: #fff;
+  border-color: var(--pf-green);
+}
+
+/* ================================================================
+   FORM FIELDS (shared — addresses, login, register)
+   ================================================================ */
+
+.customer .field {
+  margin: 14px 0 0;
+  position: relative;
+}
+
+.customer .field:first-of-type {
+  margin-top: 0;
+}
+
+.customer .field input,
+.customer .field textarea,
+.customer .field select {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1.4rem;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-card-bg);
+  color: var(--pf-text);
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.customer .field input:focus,
+.customer .field textarea:focus,
+.customer .field select:focus {
+  outline: none;
+  border-color: var(--pf-green);
+}
+
+.customer .field label {
+  position: absolute;
+  top: -8px;
+  left: 10px;
+  background: var(--pf-card-bg);
+  padding: 0 4px;
+  font-size: 1.1rem;
+  color: var(--pf-muted);
+  pointer-events: none;
+}
+
+/* Form messages */
+.customer .form__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--pf-radius-sm);
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.customer .form__message--success {
+  background: rgba(45, 122, 94, 0.08);
+  color: var(--pf-status-shipped);
+  border: 1px solid rgba(45, 122, 94, 0.2);
+}
+
+.customer .form__message--error {
+  background: rgba(192, 57, 43, 0.07);
+  color: var(--pf-status-cancelled);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+/* ================================================================
+   LOGIN / REGISTER / AUTH PAGES (non-account pages keep narrow layout)
+   ================================================================ */
+
+.customer:not(.account):not(.order):not(.addresses) {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 40px 24px 80px;
+}
+
+.customer:not(.account):not(.order):not(.addresses) h1 {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-style: italic;
+  font-size: 2.8rem;
+  font-weight: 400;
+  text-align: center;
+  color: var(--pf-text);
+  margin-bottom: 8px;
+}
+
+.customer:not(.account):not(.order):not(.addresses) form {
+  margin-top: 28px;
+  background: var(--pf-card-bg);
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius);
+  padding: 28px;
+}
+
+.customer:not(.account):not(.order):not(.addresses) button[type="submit"],
+.customer:not(.account):not(.order):not(.addresses) button:not([type]) {
+  width: 100%;
+  padding: 12px 20px;
+  background: var(--pf-green);
+  color: #fff;
+  border: none;
+  border-radius: var(--pf-radius-sm);
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin: 20px 0 0;
+  transition: background 0.15s;
+}
+
+.customer:not(.account):not(.order):not(.addresses) button[type="submit"]:hover {
+  background: var(--pf-green-light);
+}
+
+.login a {
+  display: block;
+  margin: 8px auto 0;
+  width: fit-content;
+  font-size: 1.3rem;
+  color: var(--pf-green);
+  text-decoration: none;
+}
+
+.login a:hover {
+  text-decoration: underline;
+}
+
+.login p {
+  margin: 12px 0;
+  font-size: 1.3rem;
+  color: var(--pf-muted);
+  text-align: center;
+}
+
+#recover,
+#recover + div {
+  display: none;
+}
+
+#recover:target {
+  display: block;
+}
+
+#recover:target + div {
+  display: block;
+}
+
+#recover:target ~ #login,
+#recover:target ~ #login + div {
+  display: none;
+}
+
+#recover,
+#login {
+  scroll-margin-top: 20rem;
+}
+
+#recover {
+  margin-bottom: 0;
+}
+
+/* ================================================================
+   ACTIVATE / RESET PASSWORD
+   ================================================================ */
+
+.activate button[name='decline'] {
+  background-color: transparent;
+  color: var(--pf-muted);
+  border: 1px solid var(--pf-border);
+}
+
+/* ================================================================
+   VISUALLY HIDDEN (accessibility)
+   ================================================================ */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ================================================================
+   SELECT DROPDOWNS
+   ================================================================ */
+
+.customer .select {
+  position: relative;
+}
+
+.customer .select select {
+  appearance: none;
+  width: 100%;
+  padding: 12px 36px 12px 14px;
+  font-size: 1.4rem;
+  border: 1px solid var(--pf-border);
+  border-radius: var(--pf-radius-sm);
+  background: var(--pf-card-bg);
+  color: var(--pf-text);
+  cursor: pointer;
+}
+
+.customer .select .svg-wrapper {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  color: var(--pf-muted);
+}
+
+/* Cart discount in order detail */
+.cart-discount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.2rem;
+  color: var(--pf-muted);
+  margin-top: 4px;
+}
+
+.cart-discount .svg-wrapper {
+  width: 12px;
+}

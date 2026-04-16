@@ -1,0 +1,165 @@
+{% stylesheet %}
+.certifications-section {
+  padding: 0px 0;
+}
+.certifications-section .title-wrapper-with-link {
+    align-items: center;
+    justify-content: center;
+}
+.cert-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  max-width: 120px;
+  margin: 0 auto;
+}
+.certifications-section h2{
+    color: #315E56;
+    text-align:center;
+}
+.cert-item img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+{% endstylesheet %}
+
+<section class="certifications-section">
+  <div class="page-width">
+    {%- unless section.settings.title == blank -%}
+      <div class="title-wrapper-with-link title-wrapper--self-padded-mobile title-wrapper--no-top-margin multicolumn__title">
+        <h2 class="title inline-richtext {{ section.settings.heading_size }}">
+          {{ section.settings.title }}
+        </h2>
+        {%- if section.settings.button_label != blank and show_mobile_slider -%}
+          <a href="{{ section.settings.button_link }}" class="link underlined-link large-up-hide">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+    <div class="certifications-slider">
+      {% for block in section.blocks %}
+        <div class="cert-item">
+          <a href="{{ block.settings.link }}">
+            <img 
+              src="{{ block.settings.image | image_url: width: 400 }}" 
+              alt="certifications-logo" 
+              loading="lazy">
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% comment %} <script>
+  $(document).ready(function(){
+    $('.certifications-slider').slick({
+      slidesToShow: 4,
+      slidesToScroll: 1,
+      autoplay: false,
+      arrows: true,
+      dots: false,
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 2
+          }
+        }
+      ]
+    });
+  });
+</script> {% endcomment %}
+
+<script>
+  $(document).ready(function(){
+    $('.certifications-slider').slick({
+      slidesToShow: 5,           /* Screen par kitne dikhenge */
+      slidesToScroll: 1,
+      autoplay: true,           /* Auto play on */
+      autoplaySpeed: 0,         /* 0 ka matlab hai bina ruke chalega */
+      speed: 5000,              /* Jitna zyada number (ms), utna dheere aur smooth chalega */
+      cssEase: 'linear',        /* Isse "Ruk-Ruk kar" chalne wala effect khatam ho jayega */
+      infinite: true,           /* Loop chalta rahega */
+      arrows: false,            /* Smooth scroll mein arrows bure lagte hain */
+      dots: false,
+      pauseOnHover: false,      /* Mouse le jane par bhi nahi rukega */
+      draggable: true,          /* Hath se bhi scroll kar sakte ho */
+      swipe: true,              /* Mobile touch support */
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 3,
+            speed: 3000         /* Mobile par thoda fast ya slow adjust kar sakte ho */
+          }
+        }
+      ]
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Certifications Slider",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "title",
+      "default": "t:sections.multicolumn.settings.title.default",
+      "label": "t:sections.multicolumn.settings.title.label"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "options": [
+        {
+          "value": "h2",
+          "label": "t:sections.all.heading_size.options__1.label"
+        },
+        {
+          "value": "h1",
+          "label": "t:sections.all.heading_size.options__2.label"
+        },
+        {
+          "value": "h0",
+          "label": "t:sections.all.heading_size.options__3.label"
+        },
+        {
+          "value": "hxl",
+          "label": "t:sections.all.heading_size.options__4.label"
+        },
+        {
+          "value": "hxxl",
+          "label": "t:sections.all.heading_size.options__5.label"
+        }
+      ],
+      "default": "h1",
+      "label": "t:sections.all.heading_size.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Certification Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Certification Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Image Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certifications"
+    }
+  ]
+}
+{% endschema %}

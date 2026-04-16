@@ -1,0 +1,285 @@
+<style>
+.accordion {
+    max-width: 800px;
+    margin: 20px auto;
+    border-radius: 6px;
+    background:#FDF6F5;
+    border-bottom: none;
+    border-top: none;
+}
+{% comment %} .accordion-item {
+    outline: 1px solid #EAECF0;
+} {% endcomment %}
+{% comment %} .accordion-item:last-child  {
+    border-bottom: 1px solid #eee;
+    border-top: 1px solid #eee;
+} {% endcomment %}
+.accordion-header img {
+    width: 40px;
+    height: fit-content;
+    object-fit: cover;
+}
+.iocn-grid {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 2rem;
+    text-align: center;
+}
+.icon-img img {
+    width: 50px;
+    height: auto;
+}
+.icon-item {
+    color: #828282;
+}
+.accordion-body p {
+    color: #828282;
+    margin: 0px;
+}
+.accordion-header {
+    width: 100%;
+    background:#FDF6F5;
+    padding: 20px 0px;
+    font-size: 18px;
+    font-weight: 500;
+    border: none;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    font-family: 'Outfit';
+    color: #232222 !important;
+}
+.accordion-header small {
+    display: flex;
+    align-items: anchor-center;
+    gap: 5px;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'Inter';
+    color: #828282;
+    text-transform: uppercase;
+}
+  .accordion-body {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 20px;
+    background:#FDF6F5;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+.offer-box p {
+    margin: 0px;
+}
+.accordion-body.open {
+    padding: 0px 0px;
+    padding-bottom: 1rem;
+    padding-top: 0rem;
+}
+  .icon {
+    font-size: 18px;
+    font-weight: bold;
+    margin-left: 10px;
+  }
+  .coupon-line {
+    border: 1px dashed;
+    padding: 5px;
+}
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.accordion-body.open {
+    max-height: 100%;
+}
+.cus-body-img{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cus-body-img-img{
+  width:20%;
+}
+
+</style>
+{% assign images= product.metafields.custom.product_icon_first.value %}
+
+<div class="accordion">
+   {% comment %} <div class="accordion-item">
+    <button class="accordion-header">
+        <small>Offer Available</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         <div class="offer-box">
+        <strong>Offer Available</strong>
+        <p>Get 10% off on your first order</p>
+        <div class="coupon-line">
+          Use Code: <strong>QC4RWRQEAY5C</strong>
+          <button onclick="navigator.clipboard.writeText('QC4RWRQEAY5C')">Copy</button>
+        </div>
+      </div>
+
+    </div>
+  </div> 
+  {% if product.description != blank %}
+    <div class="accordion-item">
+      <button class="accordion-header"><small>Description</small><span class="icon">+</span></button>
+      <div class="accordion-body">
+        {{ product.description }}
+      </div>
+    </div>
+  {% endif %}
+{% endcomment %}
+{% if template.suffix == 'template-2' or product.metafields.custom.ing_img_img.value %}
+  <!-- SHOW INGREDIENT SECTION -->
+  <div class="accordion-item">
+    <button class="accordion-header">
+      <small>Ingredients</small>
+      <span class="icon">+</span>
+    </button>
+
+    <div class="accordion-body cus-body-img">
+     {{ product.metafields.custom.products_ingredient | metafield_tag }}
+     
+     <!-- Image will show for all products -->
+{% if product.metafields.custom.ing_img_img.value %}
+  <img src="{{ product.metafields.custom.ing_img_img.value | image_url: width: 80 }}">
+{% endif %}
+    </div>
+  </div>
+{% else %}
+{% endif %}
+
+
+  {% comment %} <div class="accordion-item">
+    <button class="accordion-header">
+        <small>Fragrance Notes</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         {{ product.metafields.custom.fragrance_notes | metafield_tag }}
+    </div>
+  </div> {% endcomment %}
+  {% if product.collections contains collections['body-mists'] %}
+<div class="accordion-item">
+    <button class="accordion-header">
+        <small>Fragrance Notes</small>
+        <span class="icon">+</span>
+    </button>
+    <div class="accordion-body">            
+        {{ product.metafields.custom.fragrance_notes | metafield_tag }}
+    </div>
+</div>
+{% endif %}
+  <div class="accordion-item">
+    <button class="accordion-header">
+        <small>How to Use</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         {{ product.metafields.custom.how_to_use | metafield_tag }}
+    </div>
+  </div>
+  <div class="accordion-item">
+    <button class="accordion-header">
+        <small>Key Benefits</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         {{ product.metafields.custom.key_benefits | metafield_tag }}
+    </div>
+  </div>
+  <div class="accordion-item">
+    <button class="accordion-header">
+        <small>Shipping Details</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         {{ product.metafields.custom.shipping_details | metafield_tag }}
+    </div>
+  </div> 
+ {% comment %} <div class="accordion-item">
+    <button class="accordion-header">
+        <small>Icons / Labels</small>
+        <span class="icon">+</span></button>
+        <div class="accordion-body">            
+         <div class="iocn-grid">
+            <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_iocn_1 %}
+                  <img src="{{ product.metafields.custom.product_iocn_1 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_1 }}
+            </div>
+            <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_iocn_2 %}
+                  <img src="{{ product.metafields.custom.product_iocn_2 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_2 }}
+            </div>
+            <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_icon_3 %}
+                  <img src="{{ product.metafields.custom.product_icon_3 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_3 }}
+            </div>
+            <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_icon_4 %}
+                  <img src="{{ product.metafields.custom.product_icon_4 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_4 }}
+            </div>
+            <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_icon_5 %}
+                  <img src="{{ product.metafields.custom.product_icon_5 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_5 }}
+            </div>
+              <div class="icon-item">
+                <div class="icon-img">
+                {% if product.metafields.custom.product_icon_6 %}
+                  <img src="{{ product.metafields.custom.product_icon_6 | image_url: width: 64 }}" alt="Plant Type">
+                {% endif %}
+                </div>
+                 {{ product.metafields.custom.product_label_6 }}
+            </div>
+         </div>
+    </div>
+  </div> {% endcomment %}
+  </div>
+   
+<script>
+  const accordions = document.querySelectorAll('.accordion-item');
+
+  accordions.forEach((item) => {
+    const header = item.querySelector('.accordion-header');
+
+    header.addEventListener('click', () => {
+      // Pehle sab accordions band karo
+      accordions.forEach((i) => {
+        if (i !== item) {
+          i.querySelector('.accordion-body').classList.remove('open');
+          i.querySelector('.icon').textContent = '+';
+        }
+      });
+
+      // Current accordion toggle
+      const body = item.querySelector('.accordion-body');
+      const icon = item.querySelector('.icon');
+
+      body.classList.toggle('open');
+      icon.textContent = body.classList.contains('open') ? '–' : '+';
+    });
+  });
+</script>
+

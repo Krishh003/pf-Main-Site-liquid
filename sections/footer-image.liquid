@@ -1,0 +1,141 @@
+{%- if template.name == 'product' or template.name == 'collection' -%}
+<section class="footer-image-section">
+  <div class="footer-image-container page-width">
+
+    {% if template.name == 'product' %}
+      {% if section.settings.footer_image != blank %}
+        <div class="footer-image">
+          <img src="{{ section.settings.footer_image | image_url: width: 2000 }}" alt="Footer Image" class="footer-main-image small-hide" loading="lazy">
+          {% if section.settings.footer_image_mobile != blank %}
+            <img src="{{ section.settings.footer_image_mobile | image_url: width: 800 }}" alt="Footer Image Mobile" class="footer-main-image large-up-hide" loading="lazy">
+          {% endif %}
+          <div class="footer-ct">   
+            <h2 class="footer-text">{{ section.settings.title }} </h2>           
+            {% if section.settings.show_social %}
+              {%- render 'social-icons', class: 'footer__list-social' -%}
+            {% endif %}
+          </div>    
+        </div>  
+      {% endif %}
+    {% endif %}
+
+    {% if template.name == 'collection' %}
+      {% if section.settings.collection_image != blank %}
+        <div class="footer-image">
+          <img src="{{ section.settings.collection_image | image_url: width: 2000 }}" alt="Collection Image" class="footer-main-image small-hide" loading="lazy">
+          {% if section.settings.collection_image_mobile != blank %}
+            <img src="{{ section.settings.collection_image_mobile | image_url: width: 800 }}" alt="Collection Image Mobile" class="footer-main-image large-up-hide" loading="lazy">
+          {% endif %}
+          <div class="footer-ct">   
+            <h2 class="footer-text">{{ section.settings.title }} </h2>           
+            {% if section.settings.show_social %}
+              {%- render 'social-icons', class: 'footer__list-social' -%}
+            {% endif %}
+          </div>    
+        </div>  
+      {% endif %}
+    {% endif %}
+
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Footer Image",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Note: This section will only appear on Product and Collection pages."
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_image",
+      "label": "Product Page Image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "footer_image_mobile",
+      "label": "Product Page Image (Mobile)"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_image",
+      "label": "Collection Page Image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "collection_image_mobile",
+      "label": "Collection Page Image (Mobile)"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "default": true,
+      "label": "Show social icons"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Footer Image"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.footer-image-section {
+  padding: 52px 0;
+}
+.footer-image {
+  position: relative;
+}
+.footer-image-container {
+  text-align: center;
+}
+.footer-ct .list-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+h2.footer-text {
+  margin: 0px;
+  font-family: 'Aboreto';
+  color:#315E56;
+}
+.footer-ct {
+  position: absolute;
+  bottom: -90px;
+  z-index: 2;
+  max-width: 565px;
+  background: #fff;
+  margin: auto;
+  width: 100%;
+  justify-content: center;
+  display: flex;
+  text-align: center;
+  left: 50%;
+  flex-direction: column;
+  padding: 20px;
+  transform: translate(-50%, -50%);
+}
+.footer-main-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+@media screen and (max-width: 750px) {
+  .footer-ct {
+    max-width: 400px;
+  }
+  .footer-image-section{
+    padding:28px 0;
+  }
+}
+{% endstylesheet %}

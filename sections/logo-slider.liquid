@@ -1,0 +1,75 @@
+<style>
+    .logo-item img {
+    width: 80px;
+    height: auto;
+    margin: auto;
+}
+.logo-slider-section {
+    padding-bottom: 3rem;
+    padding-top: 3rem;
+}
+</style>
+<div class="page-width">
+    <div class="logo-slider-section">
+    <div class="logo-slider js-logo-slider">
+        {% for block in section.blocks %}
+        <div class="logo-item">
+            <a href="{{ block.settings.logo_link }}">
+            <img src="{{ block.settings.logo_img | img_url: '300x' }}" alt="logo" loading="lazy">
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+</div>
+<script>
+  $(document).ready(function(){
+    $('.js-logo-slider').slick({
+      slidesToShow: 6,
+      slidesToScroll: 1,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      dots: false,
+      arrows: false,
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: { slidesToShow: 4 }
+        },
+        {
+          breakpoint: 480,
+          settings: { slidesToShow: 2 }
+        }
+      ]
+    });
+  });
+</script>
+{% schema %}
+{
+  "name": "Logo Slider (Slick)",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo_img",
+          "label": "Logo Image"
+        },
+        {
+          "type": "url",
+          "id": "logo_link",
+          "label": "Logo Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo Slider"
+    }
+  ]
+}
+{% endschema %}

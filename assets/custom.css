@@ -1,0 +1,402 @@
+@font-face {
+    font-family: 'Aboreto';
+    src: url('https://cdn.shopify.com/s/files/1/0732/4057/6137/files/Aboreto-Regular.eot?v=1764075996.eot');
+    src: url('https://cdn.shopify.com/s/files/1/0732/4057/6137/files/Aboreto-Regular.eot?v=1764075996.eot?#iefix') format('embedded-opentype'),
+        url('https://cdn.shopify.com/s/files/1/0732/4057/6137/files/Aboreto-Regular.woff2?v=1764075995.woff2') format('woff2'),
+        url('https://cdn.shopify.com/s/files/1/0732/4057/6137/files/Aboreto-Regular.woff?v=1764075996.woff') format('woff'),
+        url('https://cdn.shopify.com/s/files/1/0732/4057/6137/files/Aboreto-Regular.ttf?v=1764075996.ttf') format('truetype'),
+        url('Aboreto-Regular.svg#Aboreto-Regular') format('svg');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+.collection__title h2 {
+    font-family: 'Aboreto';
+}
+.accordion__title {
+    color: #828282;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+.related-products__heading {
+    margin: 0 0 3rem;
+    font-family: Aboreto;
+    color: #315e56;
+    /* font-weight: 400 !IMPORTANT; */
+    font-size: 32px;
+}
+.related-products .card__content {
+    display: flex;
+    flex-direction: column;
+}
+.product__media img {
+    border-radius: 12px;
+}
+.product-form__input .form__label {
+    padding-left: 0;
+    text-transform: uppercase;
+    color: #828282;
+    font-size: 18px;
+    font-weight: 400;
+}
+.metafield-rich_text_field p {
+    font-size: 16px;
+}
+.mega-menu__list--condensed .mega-menu__link {
+    font-weight: 400;
+    font-size: 16px;
+    color: #476F68;
+    font-family: 'Karla';
+    text-transform: uppercase;
+}
+.product-media-container.constrain-height.media-fit-contain {
+    --contained-width: 100% !IMPORTANT;
+}
+.product-media-container.constrain-height {
+    --constrained-min-height: 100% !IMPORTANT;
+}
+.cst-varient .variant-card-label {
+    border: 2px solid #e5e5e5!important;
+    border-radius: 12px!important;
+    padding: 0;
+    cursor: pointer!important;
+    margin-bottom: 10px!important;
+    transition: .2s!important;
+    background: #fff;
+    height: 100%;
+    max-width: 150px!important;
+    padding: 10px!important;
+    height:auto;
+    vertical-align: middle;
+}
+.v-img img {
+    width: 45px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 5px;
+}
+.cst-varient .variant-card-label:hover {
+  border-color: #0A84FF;
+}
+
+.cst-varient input[type=radio]:checked+.variant-card-label {
+    border-color: #315E56 !important;
+    position: relative;
+    background: #fff;
+}
+
+.cst-varient input[type=radio]:checked+.variant-card-label:after {
+    content: "\2714";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #315E56;
+    color: #fff;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 13px;
+}
+
+.v-title {
+    font-size: 14px;
+    font-weight: 400;
+    color: #315E56;
+}
+.v-price {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+}
+.v-compare {
+    text-decoration: line-through;
+    color: #999;
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.v-discount {
+    color: #e53935;
+    font-size: 12px;
+    margin-left: 4px;
+    padding-top: 5px;
+}
+
+.v-usp {
+  margin-top: 6px;
+  color: #444;
+  font-size: 13px;
+}
+.list-social__item span.svg-wrapper {
+    width: 100%;
+}
+.product .price .badge, .product .price__container {
+    margin-bottom: .5rem;
+    border-radius: 15px;
+}
+.blog .scroll-trigger.animate--slide-in {
+        opacity: 2;
+    }
+.title-wrapper-with-link .title {
+        font-family: 'Aboreto';
+    }    
+ .image-with-text__heading {
+   font-family: 'Aboreto';
+}   
+.title-wrapper-with-link h2 {
+    font-family: 'Aboreto';
+}
+.facets-wrapper {
+    background: #315E56;
+    margin-right: 3rem;
+    padding: 5px;
+}
+.facets__form-vertical {
+    /* background: #fff; */
+    color:white;
+    padding: 10px;
+}
+.quick-add__submit {
+    background: #315E56;
+    color: #fff;
+}
+.thumbnail-slider,
+.thumbnail-list {
+  /* display: block !important; */
+}
+.brand-section h2 {
+    color: #315e56;
+}
+.blog__title {
+    color: #315E56;
+}
+.shopify-policy__title h1 {
+    font-family: 'Aboreto';
+    color: #315E56;
+}
+.list-collections h1 {
+    font-family: 'Aboreto';
+    color: #315E56;
+}
+.collection-title .image-with-text__heading {
+    color: #315E56;
+}
+.footer__blocks-wrapper .footer-block__heading {
+    font-size: 20px !IMPORTANT;
+    color: #315e56;
+    font-family: Aboreto;
+}
+@media(max-width: 768px) {
+    .footer__blocks-wrapper .footer-block__heading {
+    margin-bottom: 1rem;
+    }
+   .footer__blocks-wrapper .footer-block__details-content .list-menu__item--link {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        font-size: 14px;
+    }
+   .collection-title .image-with-text .grid {
+    margin-bottom: 0;
+    row-gap: 15px;
+}
+.menu-drawer-container {
+    padding-right: 40px;
+}    
+.product__media-list .slick-list {
+    padding: 0px !IMPORTANT;
+}
+/* .product-media-container.constrain-height.media-fit-contain {
+    --contained-width: 100%;
+            width: 80% ! IMPORTANT;
+        margin: auto;
+} */
+/* .product__media-list {
+    width: 100% !important;
+} */
+.related-products__heading {
+    font-size: 28px;
+}
+.product__title h1 {
+    font-size: 24px;
+}
+.card__heading {
+    font-size: 16px;
+}
+.product-short-description {
+    font-size: 12px;
+}
+.collection__title h2 {
+    font-size: 24px;
+}
+.brand-section h2.title.inline-richtext.h1 {
+    font-size: 24px;
+     line-height: 32px;
+}
+h2.section-title {
+    font-size: 24px;
+    margin: 0px;
+    padding: 0px;
+}
+.btn-custom {
+    font-size: 14px;
+}
+.facets-wrapper {
+    background:#FDF6F5;
+    margin-right: 0px;
+    padding: 5px;
+}
+.banner__buttons a.button.button--secondary {
+    font-size: 12px;
+    padding: 7px 19px;
+}
+.blog__title {
+    font-size: 26px;
+}
+.slideshow__text a.button.button--primary {
+    font-size: 14px;
+        /* position: absolute; */
+        top: 16px;
+}
+}
+
+
+.product-short-description {
+  display: block;
+  min-height: 1.2em;
+}
+
+.product-short-description:empty::before {
+  content: "\00a0";
+}
+
+
+
+
+
+
+
+/* Sirf Product Page Gallery ke liye */
+@media(min-width: 750px) {
+  /* 1. Counter (1/5) ko hide karne ke liye */
+  .product .slider-counter,
+  .product .slider-buttons .slider-counter {
+    display: none !important;
+  }
+
+  /* 2. Slider Layout Fix - Sirf Product Page par */
+  .product .product__media-list.slider {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important; 
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  .product .product__media-list.slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product .product__media-item.slider__slide {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start;
+    display: block !important;
+  }
+
+  /* 3. Arrows Design - Sirf Product Page par */
+  .product .slider-buttons {
+    display: flex !important;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    z-index: 10;
+    justify-content: space-between;
+    pointer-events: none;
+  }
+
+  .product .slider-button {
+    pointer-events: auto !important;
+    cursor: pointer;
+    background: white !important;
+    border: 1px solid #ccc !important;
+    border-radius: 50% !important;
+    width: 40px !important;
+    height: 40px !important;
+    margin: 0 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Sirf Product Page Gallery Fix */
+@media(min-width: 750px) {
+  .product .slider-counter { display: none !important; }
+
+  .product .product__media-list.slider {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important; 
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+
+  /* Force buttons to be visible and clickable */
+  .product .slider-button[disabled],
+  .product .slider-button--prev[disabled] {
+    cursor: pointer !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .product .slider-buttons {
+    z-index: 100 !important;
+  }
+
+  .product .slider-button {
+    background: white !important;
+    color: black !important;
+  }
+  .product .slider-button{
+    display:flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+  }
+  .product .slider-button .svg-wrapper{
+    display: flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+  }
+  .product .slider-button .svg-wrapper .icon{
+    margin-left: 0px;
+  }
+}
+@media(max-width:749px){
+    .product .slider-buttons {
+        display:none!important;
+    }
+    .product .slider-button{
+    background:transparent!important;
+    }
+    
+   .product__media-icon .icon {
+    margin-left:0px;
+   }
+}
+
+.cus-slider-button{
+    display:flex!important;
+    justify-content: center!important;
+    align-items: center!important;
+  }

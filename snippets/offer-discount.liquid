@@ -1,0 +1,247 @@
+<div class="offers-wrapper">
+  <h3 class="offers-title">Available Offers</h3>
+  <div class="offers-grid" id="OffersGrid-{{ section.id }}">
+
+    {% if heading != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading }}</h4>
+        <p class="offer-sub">{{ subtext }}</p>
+
+        {% if code != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code }}</strong></span>
+            <button class="copy-btn" data-code="{{ code }}" onclick="copyOfferCode('{{ code }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if heading_2 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_2 }}</h4>
+        <p class="offer-sub">{{ subtext_2 }}</p>
+
+        {% if code_2 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_2 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_2 }}" onclick="copyOfferCode('{{ code_2 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if heading_3 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_3 }}</h4>
+        <p class="offer-sub">{{ subtext_3 }}</p>
+
+        {% if code_3 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_3 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_3 }}" onclick="copyOfferCode('{{ code_3 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if heading_4 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_4 }}</h4>
+        <p class="offer-sub">{{ subtext_4 }}</p>
+
+        {% if code_4 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_4 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_4 }}" onclick="copyOfferCode('{{ code_4 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if heading_5 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_5 }}</h4>
+        <p class="offer-sub">{{ subtext_5 }}</p>
+
+        {% if code_5 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_5 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_5 }}" onclick="copyOfferCode('{{ code_5 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+{% comment %} 
+    {% if heading_6 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_6 }}</h4>
+        <p class="offer-sub">{{ subtext_6 }}</p>
+
+        {% comment %} {% if code_6 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_6 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_6 }}" onclick="copyOfferCode('{{ code_6 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %} {% endcomment %}
+      </div>
+    </div>
+    {% endif %} {% endcomment %}
+
+    {% comment %} {% if heading_7 != blank %}
+    <div class="offer-card">
+      <div class="offer-left">
+        <h4 class="offer-heading">{{ heading_7 }}</h4>
+        <p class="offer-sub">{{ subtext_7 }}</p>
+
+        {% comment %} {% if code_7 != blank %}
+          <div class="offer-code">
+            <span>Use code: <strong>{{ code_7 }}</strong></span>
+            <button class="copy-btn" data-code="{{ code_7 }}" onclick="copyOfferCode('{{ code_7 }}', this)">Copy</button>
+          </div>
+        {% else %}
+          <div class="offer-code"><span>No code required</span></div>
+        {% endif %} {% endcomment %}
+      </div>
+    </div>
+    {% endif %} {% endcomment %}
+
+  </div>
+  <div class="all-offer-btn"><span onclick="toggleMyOffers(this, '{{ section.id }}')">Read More</span></div>
+</div>
+
+<style>
+/* Image ke jaisa clean list layout */
+.offers-wrapper {
+    padding: 15px 0;
+    background: transparent;
+    letter-spacing:0px!important;
+}
+.offers-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+    font-family: 'Aboreto', sans-serif;
+    color: #476F68;
+    font-weight: 500;
+}
+.offers-grid {
+    display: flex;
+    flex-direction: column; /* List view like image */
+    gap: 0;
+}
+.offer-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #eee; /* Light divider like image */
+    width: 100%;
+}
+/* Image ke jaisa Gift Icon add karne ke liye */
+.offer-card::before {
+    content: "🎁";
+    margin-right: 12px;
+    margin-top: 2px;
+    font-size: 16px;
+}
+.offer-left { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.offer-heading {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    margin: 0;
+    flex: 1;
+}
+.offer-sub { display: none; } /* Image me subtext nahi hai, isliye hide kiya */
+
+.offer-code { display: inline-flex; align-items: center; }
+.offer-code span { font-size: 14px; color: #333; }
+.offer-code strong { font-weight: 600; color: #000; }
+
+.copy-btn {
+    margin-left: 15px;
+    background: transparent;
+    border: none;
+    color: #315E56;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Hide 3rd and 4th offer initially */
+.offer-card:nth-child(n+3) {
+    display: none;
+}
+
+.all-offer-btn {
+    display: flex;
+    justify-content: flex-start;
+    padding-top: 10px;
+}
+.all-offer-btn span {
+    font-size: 14px;
+    color: #333;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+@media(max-width: 768px) {
+    .offer-heading { font-size: 13px; }
+
+.offer-left{
+  justify-content: space-between; 
+  align-items: flex-start; 
+  flex-direction: column;
+}
+}
+</style>
+
+<script>
+function toggleMyOffers(btn, id) {
+    const grid = document.getElementById('OffersGrid-' + id);
+    const hiddenCards = grid.querySelectorAll('.offer-card:nth-child(n+3)');
+    
+    hiddenCards.forEach(card => {
+        if (card.style.display === "flex") {
+            card.style.display = "none";
+            btn.innerText = "Read More";
+        } else {
+            card.style.display = "flex";
+            btn.innerText = "Read Less";
+        }
+    });
+}
+
+function copyOfferCode(code, btn) {
+    navigator.clipboard.writeText(code);
+    const oldLabel = btn.innerText;
+    btn.innerText = "Copied!";
+    setTimeout(() => { btn.innerText = oldLabel; }, 1500);
+}
+</script>

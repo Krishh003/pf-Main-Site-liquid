@@ -1,0 +1,179 @@
+{% style %}
+  .category-slider {
+  padding: 40px 0;
+}
+
+.category-heading {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.category-slide {
+  padding: 10px;
+}
+
+.category-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+}
+
+.category-image {
+  position: relative;
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.category-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.category-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-align: center;
+  z-index: 2;
+}
+
+.category-icon {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #fff;
+  color: #000;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+{% endstyle %}
+<div class="page-width">
+    <div class="category-slider">
+    {% if section.settings.section_title != blank %}
+        <h2 class="category-heading">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="category-slider-wrapper">
+        {% for block in section.blocks %}
+        <div class="category-slide">
+            <a href="{{ block.settings.link }}" class="category-card">
+            <div class="category-image">
+                <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}">
+                <div class="category-overlay"></div>
+                <h3 class="category-title">{{ block.settings.title }}</h3>
+                <span class="category-icon">
+                {% render 'icon-arrow-right' %}
+                </span>
+            </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+</div>
+<!-- Slick Slider Initialization -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    $('.category-slider-wrapper').slick({
+      slidesToShow: 7,
+      slidesToScroll: 1,
+      arrows: false,
+      dots: false,
+      infinite: true,
+      autoplay: true,
+      autoplaySpeed: 3000,
+      responsive: [
+        {
+          breakpoint: 1024,
+          settings: {
+            slidesToShow: 5
+          }
+        },
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 3
+          }
+        },
+        {
+          breakpoint: 480,
+          settings: {
+            slidesToShow: 2
+          }
+        }
+      ]
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Category Slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "section_title",
+      "label": "Section Title",
+      "default": "Shop by Category"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Category Name"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category Slider",
+      "category": "Custom Sections"
+    }
+  ]
+}
+{% endschema %}
